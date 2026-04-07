@@ -1,33 +1,27 @@
-// // ==========================================
-// // Redirect to Dashboard Home after Login
-// // ==========================================
+frappe.router.on('change', () => {
 
-// frappe.after_ajax(() => {
+    // Avoid duplicate button
+    if (document.getElementById("custom-dashboard-btn")) return;
 
-//     const isOnHome =
-//         window.location.pathname === "/app" ||
-//         window.location.pathname === "/app/home";
+    setTimeout(() => {
 
-//     if (isOnHome) {
-//         console.log("[custom] Redirecting to /app/dashboard-view/Home");
+        let navbar = document.querySelector(".navbar .container");
 
-//         // Small delay ensures router is initialized
-//         setTimeout(() => {
-//             frappe.set_route("dashboard-view", "Home");
-//         }, 300);
-//     }
-// });
+        if (navbar) {
+            let btn = document.createElement("button");
+            btn.id = "custom-dashboard-btn";
+            btn.innerText = "Dashboard";
+            btn.className = "btn btn-primary";
+            btn.style.marginLeft = "10px";
 
-frappe.after_ajax(() => {
-    const isOnHome =
-        window.location.pathname === "/app" ||
-        window.location.pathname === "/app/home";
+            btn.onclick = () => {
+                frappe.set_route("dashboard-view", "Home");
+            };
 
-    if (isOnHome) {
-        console.log("[custom] Redirecting to /app/dashboard-view/Home");
+            navbar.appendChild(btn);
 
-        setTimeout(() => {
-            frappe.set_route("dashboard-view", "Home");
-        }, 300);
-    }
+            console.log("✅ Dashboard button added");
+        }
+
+    }, 1000);
 });
